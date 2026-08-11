@@ -281,7 +281,9 @@ A metadata key:
 - MUST contain at least 1 character.
 - MUST match the pattern `[a-z][a-z0-9_-]*`. This forbids uppercase: keys compare byte-for-byte in every representation.
 - MUST be unique within the metadata of a single ID or work package.
-- MUST NOT start with `jd-` unless this specification defines it. This version defines none.
+- SHOULD NOT start with `jd-` unless this specification defines it. This version defines none.
+
+A later version of this specification may define `jd-` keys. This rule is a SHOULD NOT so that a validator reports an unknown `jd-` key as a warning, not an error. A document written for a later version still conforms to this one.
 
 ## Values
 
