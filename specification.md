@@ -126,6 +126,8 @@ If present, the system number:
 - MUST match the pattern `[A-Z][0-9][0-9]`.
 - MUST be unique in its domain.
 
+You decide where a domain's boundary is, so a validator cannot see it. This rule binds the person who runs the domain, not the validator.
+
 ## Constraints
 
 - A system without a number is valid. A representation MAY omit an unnumbered system's title.
@@ -267,6 +269,8 @@ IDs and work packages are the only places in a Johnny.Decimal system where data 
 | Category `21` | `21.00`       |
 
 To store metadata about category `21`, attach it to ID `21.00`. To store metadata about area `20-29`, attach it to ID `20.00`. To store metadata about the system itself, attach it to ID `00.00`.
+
+Standard zeros are a convention. This specification does not reserve these numbers, and a validator does not check them.
 
 ## Keys
 
