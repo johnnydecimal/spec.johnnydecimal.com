@@ -66,14 +66,13 @@ A title:
 
 - MUST contain at least 1 character.
 - MUST NOT be longer than 200 bytes when encoded as UTF-8.
-- When a title is written after a number, after a work package's parent reference, or after a child's marker, a single space MUST separate them. The six forms for an ID, a work package, and their children are:
+- When a title is written after a number, after a work package's parent reference, or after a child's marker, a single space MUST separate them. The five forms for an ID, a work package, and their children are:
 
 ```text
 11.11 Title
 11.11+ Title
 11.11) Title
 W0011~11.14 Title
-W0011~11.14+ Title
 W0011~11.14) Title
 ```
 
@@ -87,9 +86,13 @@ When a numbered item is written, the character that follows its number – for a
 | `+`       | An extension's title. |
 | `)`       | A sub-note's title.   |
 
-Extensions and sub-notes are children (see Children). All other characters in this position are reserved for future versions of this specification.
+Extensions and sub-notes are children (see Children). Not every item takes every marker:
 
-Systems, areas, and categories take no children. When one is written, the character that follows its number MUST be a space.
+- After an ID's number, all three characters are valid.
+- After a work package's parent reference, the character MUST be a space or `)`. A work package takes no extension (see Children).
+- After the number of a system, an area, or a category, the character MUST be a space. Systems, areas, and categories take no children.
+
+All other characters in this position are reserved for future versions of this specification. So is `+` after a work package's parent reference.
 
 ## Characters
 
@@ -208,6 +211,7 @@ A work package's number MUST be written with its **parent reference**: a `~` fol
 
 - A work package's number MUST be unique within its system.
 - A work package MUST belong to exactly one ID: the ID whose number matches its parent reference. Example: work package `W0011~11.14` belongs to ID `11.14`.
+- A parent reference names an ID, never a child. A child has no number (see Children), so a work package cannot belong to an extension or a sub-note.
 - A work package's ID MUST exist in the system.
 
 ## Reserved numbers
@@ -222,8 +226,8 @@ A work package's number MUST be written with its **parent reference**: a `~` fol
 
 A **child** is an item that belongs to an ID or a work package. A child is one of two kinds:
 
-- An **extension**: a child that repeats across the system. Its marker is `+`.
-- A **sub-note**: a one-off child. Its marker is `)`.
+- An **extension**: a child that repeats across the system. Its marker is `+`. An extension belongs to an ID.
+- A **sub-note**: a one-off child. Its marker is `)`. A sub-note belongs to an ID or a work package.
 
 ## Format
 
@@ -243,6 +247,7 @@ Examples:
 ## Constraints
 
 - A child MUST belong to exactly one ID or work package: the item whose number – for a work package, its parent reference – precedes the marker.
+- A work package's child MUST be a sub-note. Only an ID takes an extension.
 - A child's parent MUST exist in the system.
 - Two children of one parent MUST NOT have the same kind and the same title.
 - A child MUST NOT have children.
@@ -252,6 +257,7 @@ Examples:
 
 - Extensions are systematic: related extensions share one title across the system – `11.11+ Belinda`, `13.42+ Belinda`. A search for `+ Belinda` finds them all. The mandatory space is what makes this search reliable. There is exactly one way to write an extension, so the bytes always match.
 - In contrast, sub-notes are one-offs.
+- A work package takes no extension. When a work package needs more room, create another work package. This rule also keeps the written form unambiguous: `W0011~11.11+ Title` cannot mean 'work package `W0011`, related to the extension `11.11+ Title` of ID `11.11`'. A parent reference names an ID, never a child.
 - A validator cannot check intent, so when to use which kind is guidance, not a rule.
 - Characters this specification does not claim, such as `@`, are free for you to use – multi-tagging inside a title, for example. You look after your own parsing.
 

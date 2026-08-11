@@ -113,6 +113,7 @@ A child has no number, so it cannot be a key. A child appears as an object in it
 
 - A child object MUST contain a `kind` field and a `title` field, and no other field.
 - The `kind` field MUST be `"sub-note"` or `"extension"`.
+- On a work-package record, a child's `kind` MUST be `"sub-note"`. A work package takes no extension (see the core specification's Children section).
 - The `children` field MUST NOT appear on a system, an area, or a category record.
 - Children MUST appear in ascending order of `kind`, then `title`, compared by Unicode code point. Sub-notes thus come before extensions.
 
