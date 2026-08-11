@@ -10,6 +10,10 @@ An implementation-agnostic specification of the Johnny.Decimal system.
 
 How a system is written in each medium: a plain-text index file, JSON, or the file system.
 
+## [Changelog](CHANGELOG.md)
+
+What changed in each version.
+
 ## [AI disclosure](ai_disclosure.md)
 
 AI was used in the creation of this spec. If you care about that, read about it here.
