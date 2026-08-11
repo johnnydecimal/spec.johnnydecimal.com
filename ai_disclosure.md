@@ -14,7 +14,7 @@ All of the _thinking about what the spec should say_ work was mine. If there's a
 
 Claude was like my legal assistant: telling me when a MUST contradicted with a SHOULD, pointing out that a SHOULD couldn't be tested, and so on.
 
-It also wrote some of the text, for example:
+It wrote much of the text, for example:
 
 > A requirement that names a parser or a validator applies to that class alone. Every other requirement applies to a system or to a document.
 

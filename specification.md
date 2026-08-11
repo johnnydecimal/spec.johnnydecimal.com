@@ -102,6 +102,13 @@ A title:
 - MUST NOT end with a period.
 - MAY contain all other Unicode characters. This includes emoji.
 
+## Normalisation
+
+The normal form of a title is Unicode Normalization Form C (NFC), as [UAX #15](https://www.unicode.org/reports/tr15/) defines it.
+
+- A title SHOULD be written in NFC.
+- A title MUST be normalised to NFC before its bytes are counted and before it is compared with another title.
+
 ## Uniqueness
 
 - Two items MAY have the same title. There is one exception (see Children).
@@ -110,6 +117,7 @@ A title:
 
 - These rules make a title safe on macOS, Linux, and Windows, and in Obsidian. The rules come from the strictest of these targets.
 - 200 bytes ensures this fits in the 255-byte filename limit with plenty of room to spare. You should prefer shorter titles.
+- One character can be written more than one way. macOS writes 'é' as `e` plus a combining accent; most other systems write it as one code point. The two look the same, do not compare equal, and differ in byte count. NFC picks the single code point, so one title has one length and one identity. NFC is the form that the web and most tools already produce.
 
 # Systems
 
@@ -281,9 +289,24 @@ A metadata key:
 - MUST contain at least 1 character.
 - MUST match the pattern `[a-z][a-z0-9_-]*`. This forbids uppercase: keys compare byte-for-byte in every representation.
 - MUST be unique within the metadata of a single ID or work package.
-- SHOULD NOT start with `jd-` unless this specification defines it. This version defines none.
+- SHOULD NOT start with `jd-` unless this specification defines it.
 
-A later version of this specification may define `jd-` keys. This rule is a SHOULD NOT so that a validator reports an unknown `jd-` key as a warning, not an error. A document written for a later version still conforms to this one.
+A later version of this specification may define more `jd-` keys. This rule is a SHOULD NOT so that a validator reports an unknown `jd-` key as a warning, not an error. A document written for a later version still conforms to this one.
+
+## Reserved keys
+
+This version defines one reserved key.
+
+| Key         | Type    | Meaning                                                    |
+| ----------- | ------- | ---------------------------------------------------------- |
+| `jd-header` | Boolean | The item is a header. It labels the items that follow it. |
+
+- `jd-header` is OPTIONAL. An item without the key is not a header.
+- `jd-header` is the only source of truth for this fact. A representation MAY also show a header with a visual mark, but that mark is decoration. A parser MUST NOT read a header from it, and a document MUST NOT rely on it.
+
+### Rationale
+
+One fact has one home. The file-system representation writes a header's filename with a `■`, which a person reads at a glance in a folder listing. A person may not want that character in a filename, and a representation with no filenames cannot use it at all. So the mark is optional and the key is not.
 
 ## Values
 
