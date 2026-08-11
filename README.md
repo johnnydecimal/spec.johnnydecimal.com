@@ -14,6 +14,10 @@ How a system is written in each medium: a plain-text index file, JSON, or the fi
 
 AI was used in the creation of this spec. If you care about that, read about it here.
 
+## [Licence](LICENSE)
+
+Prose is CC BY 4.0. Code is MIT.
+
 ## Discussion
 
 [This Discord thread](https://discord.com/channels/822215537589354566/1425015604192083998) is the best place to discuss the spec.
