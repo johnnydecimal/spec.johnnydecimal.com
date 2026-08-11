@@ -128,12 +128,14 @@ The normal form of a title is Unicode Normalization Form C (NFC), as [UAX #15](h
 ## Uniqueness
 
 - Two items MAY have the same title. There is one exception (see Children).
+- Title comparison is case-sensitive. Two titles are equal when their NFC forms are identical, code point for code point. `Foo` and `foo` are different titles.
 
 ## Rationale
 
 - These rules make a title safe on macOS, Linux, and Windows, and in Obsidian. The rules come from the strictest of these targets.
 - 200 bytes ensures this fits in the 255-byte filename limit with plenty of room to spare. You should prefer shorter titles.
 - One character can be written more than one way. macOS writes 'é' as `e` plus a combining accent; most other systems write it as one code point. The two look the same, do not compare equal, and differ in byte count. NFC picks the single code point, so one title has one length and one identity. NFC is the form that the web and most tools already produce.
+- Comparison is case-sensitive because the alternative needs Unicode case folding, which is large and locale-dependent. A medium that folds case itself – a default macOS or Windows volume – gets its own rules in its representation.
 
 # Systems
 
@@ -232,6 +234,10 @@ A work package's number MUST be written with its **parent reference**: a `~` fol
 - Work package numbers `W0000` through `W0010` are reserved for system management. This mirrors the standard zeros (see Metadata).
 - The first user work package should be `W0011`. A validator cannot tell a user work package from a system-management one, so this is guidance, not a rule.
 - This version of the specification assigns no meaning to any reserved number.
+
+## Rationale
+
+- A number is claimed by writing it into the JDex. There is no reservation mechanism: a filesystem has no sequence generator, and this specification does not invent one. When two people claim one number at the same time, the duplicate violates the uniqueness rule, and a validator reports it after the fact. Prevention is the operator's job.
 
 # Children
 

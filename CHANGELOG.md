@@ -12,10 +12,12 @@ One entry per version, newest first. Each entry groups its changes as the core s
 ### Compatible
 
 - The core specification and both representations use semantic versioning. The core gains a Versioning section. The version and the date are now separate header fields.
+- Title comparison is defined: case-sensitive, code point for code point, after NFC normalisation.
 
 ### Editorial
 
 - Work packages: a parent reference names an ID, never a child. A child has no number, so this was always true. It is now stated, in the work-package constraints and in the Children rationale.
+- Work packages: a number is claimed by writing it. There is no reservation mechanism.
 
 ## 0.1.0 – 2026-08-11
 
