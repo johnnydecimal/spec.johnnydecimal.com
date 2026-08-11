@@ -1,5 +1,13 @@
 # Plain-text index representation
 
+| Field               | Value                                          |
+| ------------------- | ---------------------------------------------- |
+| Version             | 2026-08-11                                     |
+| Status              | Draft                                          |
+| Core specification  | [2026-08-11](../specification.md)              |
+| Canonical URL       | https://spec.johnnydecimal.com                 |
+| Licence             | [CC BY 4.0](../LICENSE)                        |
+
 This document defines the plain-text index representation of a Johnny.Decimal system. The index is one plain-text file that a person can read.
 
 The [Johnny.Decimal specification](../specification.md) is the core specification. A document in this representation conforms when its system conforms and it satisfies every MUST-level requirement that applies to a document, in the core specification and in this representation.
