@@ -2,7 +2,8 @@
 
 | Field         | Value                                          |
 | ------------- | ---------------------------------------------- |
-| Version       | 2026-08-11                                     |
+| Version       | 0.2.0                                          |
+| Date          | 2026-08-11                                     |
 | Status        | Draft                                          |
 | Canonical URL | https://spec.johnnydecimal.com                 |
 | Licence       | [CC BY 4.0](LICENSE)                           |
@@ -43,6 +44,18 @@ A validator conforms when it conforms as a parser and it reports as defined belo
 ## Partial conformance
 
 There is no partial conformance. A system, document, parser, or validator conforms, or it does not.
+
+# Versioning
+
+This specification uses [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html): MAJOR.MINOR.PATCH. For a specification, the parts mean:
+
+- MAJOR: a breaking change. A system, document, or parser that conforms to the previous version can fail to conform to this one.
+- MINOR: a compatible addition, for example a new `jd-` key. Everything that conforms to the previous version conforms to this one.
+- PATCH: an editorial change: a clarification, a rationale, a fixed typo. Conformance does not change.
+
+While the major version is 0, this specification is a draft, and any change can be breaking.
+
+Each representation has its own version, in the same scheme. Its header states the version of the core specification that it targets.
 
 # Terminology
 

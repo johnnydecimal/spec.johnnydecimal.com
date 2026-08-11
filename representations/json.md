@@ -2,9 +2,10 @@
 
 | Field              | Value                             |
 | ------------------ | --------------------------------- |
-| Version            | 2026-08-11                        |
+| Version            | 0.2.0                             |
+| Date               | 2026-08-11                        |
 | Status             | Draft                             |
-| Core specification | [2026-08-11](../specification.md) |
+| Core specification | [0.2.0](../specification.md)      |
 | Canonical URL      | https://spec.johnnydecimal.com    |
 | Licence            | [CC BY 4.0](../LICENSE)           |
 
