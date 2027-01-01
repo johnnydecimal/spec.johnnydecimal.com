@@ -2,7 +2,7 @@
 
 This repository contains the specification of a Johnny.Decimal system as files and folders. It is the master: the app in `app.johnnydecimal.com` adheres to it, and so can any other program.
 
-- `specification.md`: the specification, in numbered rules, R1 to R25.
+- `specification.md`: the specification, in numbered rules, R1 to R22, and notices, N1 to N4.
 - `tests/cases.json`: test cases for each rule. README.md describes the format.
 - `CHANGELOG.md`: one entry for each version.
 
@@ -18,7 +18,7 @@ A change to the names, the layout or the contents of files on disk starts in `sp
 
 ## Language
 
-- A rule is one sentence or more with *must*. No other sentence contains *must*.
+- A rule is one sentence or more with *must*. No other sentence contains *must*, except the definition of a compatible program in section 1, which is Johnny's text.
 - The text of a Problem is the same in the specification, the test case and the app.
 - Use the shortest exact statement. The title and the description of 11.12, and the title of 15.22, are those of the Life Admin System. The other examples are invented.
 - A rule keeps its number. The number of a new rule is the next one.

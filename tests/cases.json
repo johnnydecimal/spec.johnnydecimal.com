@@ -2,8 +2,7 @@
   "specification": "0.3.0",
   "cases": [
     {
-      "rule": null,
-      "name": "The layout in section 1",
+      "name": "The layout in section 2",
       "jdex": {
         "10-19 Life admin/11 Me/11.00 JDex for category 11.md": "---\njd-description: About me.\n---\n",
         "10-19 Life admin/11 Me/11.11 Birth certificate.md": "",
@@ -14,14 +13,13 @@
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/2026-12-30 Japan.md": "# 2026-12-30 Japan\n",
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/Opening hours.md": "# Opening hours\n",
         "W0000-9999 Work packages/W0012~11.12 Passport renewal.md": "",
-        "W0000-9999 Work packages/W0009 Archive/W0011~11.12 Passport renewal 2016.md": "",
-        ".log/11.12/2026-12-29T000200Z.md": "## 2026-12-29T00:02:00Z person=alex until=2026-12-29T18:00:00Z end=2026-12-29T01:14:00Z\n\nRenewed the passport online.\n"
+        "W0000-9999 Work packages/W0009~00.09 Archive/W0011~11.12 Passport renewal 2016.md": "",
+        ".jd/log/11.12/2026-12-29T000200Z.md": "## 2026-12-29T00:02:00Z person=alex until=2026-12-29T18:00:00Z end=2026-12-29T01:14:00Z\n\nRenewed the passport online.\n"
       },
       "problems": []
     },
     {
-      "rule": null,
-      "name": "A program ignores a folder whose name is not that of an item",
+      "name": "A program ignores a folder that no rule applies to",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
         "Photos/Readme.md": "",
@@ -33,29 +31,58 @@
       "problems": []
     },
     {
-      "rule": "R1",
-      "name": "A category in the folder of another area",
+      "name": "A program ignores a file at the top whose name is not numbered",
       "jdex": {
-        "10-19 Life admin/21 Money/": null
+        "Welcome.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
       },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/21 Money/",
-          "text": "21 must be in the folder of 20-29."
-        }
-      ]
+      "problems": []
     },
     {
-      "rule": "R1",
+      "name": "A program ignores a file or a folder whose name starts with a period",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/.Draft.md": "",
+        "10-19 Life admin/.obsidian/Readme.md": "",
+        ".jd/Readme.md": ""
+      },
+      "problems": []
+    },
+    {
+      "name": "A program ignores what .jdignore lists",
+      "jdex": {
+        ".jdignore": "# Comment\n\nOpening*\n10-19*/12 Home/\n",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/Opening hours.md": "",
+        "10-19 Life admin/12 Home/Readme.md": ""
+      },
+      "problems": []
+    },
+    {
+      "name": "The name of a note starts with a number that is not that of an ID",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/03.01.2027 Meeting.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/2026-12-30 Japan.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.125 Sizes.md": ""
+      },
+      "problems": []
+    },
+    {
+      "name": "A file with CRLF line ends and a byte order mark",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "﻿---\r\njd-description: Proof of where you were born and/or live.\r\n---\r\n"
+      },
+      "problems": []
+    },
+    {
       "name": "A category at the top",
       "jdex": {
         "12 Home/": null
       },
       "problems": [
         {
-          "class": "place",
+          "rule": "R1",
           "level": "error",
           "path": "12 Home/",
           "text": "12 must be in the folder of 10-19."
@@ -63,180 +90,13 @@
       ]
     },
     {
-      "rule": "R1",
-      "name": "An area in an area",
-      "jdex": {
-        "10-19 Life admin/20-29 Finance/": null
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/20-29 Finance/",
-          "text": "20-29 must be at the top of the system."
-        }
-      ]
-    },
-    {
-      "rule": "R2",
-      "name": "An ID in the folder of another category",
-      "jdex": {
-        "10-19 Life admin/11 Me/12.11 Electricity.md": ""
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/12.11 Electricity.md",
-          "text": "12.11 must be in the folder of 12."
-        }
-      ]
-    },
-    {
-      "rule": "R2",
-      "name": "An ID's folder in an area",
-      "jdex": {
-        "10-19 Life admin/11.19 Insurance/": null
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/11.19 Insurance/",
-          "text": "11.19 must be in the folder of 11."
-        }
-      ]
-    },
-    {
-      "rule": "R2",
-      "name": "An ID's folder in another ID",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos/": null
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos/",
-          "text": "14.33 must be in the folder of 14."
-        }
-      ]
-    },
-    {
-      "rule": "R3",
-      "name": "A child in the folder of a category",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.11+ Copies.md": ""
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/11.11+ Copies.md",
-          "text": "11.11+ Copies must be in the folder of 11.11."
-        }
-      ]
-    },
-    {
-      "rule": "R3",
-      "name": "A child's folder in the folder of a category",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12+ Visas/": null
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12+ Visas/",
-          "text": "11.12+ Visas must be in the folder of 11.12."
-        }
-      ]
-    },
-    {
-      "rule": "R4",
-      "name": "A file in an area",
-      "jdex": {
-        "10-19 Life admin/Opening hours.md": ""
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/Opening hours.md",
-          "text": "An area's folder must contain only categories."
-        }
-      ]
-    },
-    {
-      "rule": "R5",
-      "name": "A file in a category",
-      "jdex": {
-        "10-19 Life admin/11 Me/Opening hours.md": ""
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/Opening hours.md",
-          "text": "A category's folder must contain only its IDs."
-        }
-      ]
-    },
-    {
-      "rule": "R6",
-      "name": "A work package's file with no parent ID",
-      "jdex": {
-        "W0000-9999 Work packages/W0013 Visa for Japan.md": ""
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "W0000-9999 Work packages/W0013 Visa for Japan.md",
-          "text": "The W area's folder must contain only work packages."
-        }
-      ]
-    },
-    {
-      "rule": "R6",
-      "name": "A work package's folder with no parent ID",
-      "jdex": {
-        "W0000-9999 Work packages/W0013 Visa for Japan/": null
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "W0000-9999 Work packages/W0013 Visa for Japan/",
-          "text": "The W area's folder must contain only work packages."
-        }
-      ]
-    },
-    {
-      "rule": "R6",
-      "name": "A file in the archive",
-      "jdex": {
-        "W0000-9999 Work packages/W0009 Archive/Readme.md": ""
-      },
-      "problems": [
-        {
-          "class": "place",
-          "level": "error",
-          "path": "W0000-9999 Work packages/W0009 Archive/Readme.md",
-          "text": "The archive's folder must contain only work packages."
-        }
-      ]
-    },
-    {
-      "rule": "R6",
       "name": "A work package's folder at the top",
       "jdex": {
         "W0012~11.12 Passport renewal/": null
       },
       "problems": [
         {
-          "class": "place",
+          "rule": "R1",
           "level": "error",
           "path": "W0012~11.12 Passport renewal/",
           "text": "W0012 must be in the folder of W0000-9999."
@@ -244,7 +104,259 @@
       ]
     },
     {
-      "rule": "R7",
+      "name": "An ID at the top",
+      "jdex": {
+        "11.11 Birth certificate.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R1",
+          "level": "error",
+          "path": "11.11 Birth certificate.md",
+          "text": "11.11 must be in the folder of 11."
+        }
+      ]
+    },
+    {
+      "name": "A folder at the top with a typing error in the number of an area",
+      "jdex": {
+        "10-18 Life admin/11 Me/11.11 Birth certificate.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R1",
+          "level": "error",
+          "path": "10-18 Life admin/",
+          "text": "The top must contain only areas and the W area."
+        }
+      ]
+    },
+    {
+      "name": "A category in the folder of another area",
+      "jdex": {
+        "10-19 Life admin/21 Money/": null
+      },
+      "problems": [
+        {
+          "rule": "R2",
+          "level": "error",
+          "path": "10-19 Life admin/21 Money/",
+          "text": "21 must be in the folder of 20-29."
+        }
+      ]
+    },
+    {
+      "name": "An area in an area",
+      "jdex": {
+        "10-19 Life admin/20-29 Finance/": null
+      },
+      "problems": [
+        {
+          "rule": "R2",
+          "level": "error",
+          "path": "10-19 Life admin/20-29 Finance/",
+          "text": "20-29 must be at the top of the system."
+        }
+      ]
+    },
+    {
+      "name": "An ID's folder in an area",
+      "jdex": {
+        "10-19 Life admin/11.19 Insurance/": null
+      },
+      "problems": [
+        {
+          "rule": "R2",
+          "level": "error",
+          "path": "10-19 Life admin/11.19 Insurance/",
+          "text": "11.19 must be in the folder of 11."
+        }
+      ]
+    },
+    {
+      "name": "A file in an area",
+      "jdex": {
+        "10-19 Life admin/Opening hours.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R2",
+          "level": "error",
+          "path": "10-19 Life admin/Opening hours.md",
+          "text": "An area's folder must contain only its categories."
+        }
+      ]
+    },
+    {
+      "name": "A folder in an area with a typing error in the format of a category",
+      "jdex": {
+        "10-19 Life admin/11. Me/11.11 Birth certificate.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R2",
+          "level": "error",
+          "path": "10-19 Life admin/11. Me/",
+          "text": "An area's folder must contain only its categories."
+        }
+      ]
+    },
+    {
+      "name": "An ID in the folder of another category",
+      "jdex": {
+        "10-19 Life admin/11 Me/12.11 Electricity.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R3",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/12.11 Electricity.md",
+          "text": "12.11 must be in the folder of 12."
+        }
+      ]
+    },
+    {
+      "name": "A child in the folder of a category",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.11+ Copies.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R3",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.11+ Copies.md",
+          "text": "11.11+ Copies must be in the folder of 11.11."
+        }
+      ]
+    },
+    {
+      "name": "A child's folder in the folder of a category",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12+ Visas/": null
+      },
+      "problems": [
+        {
+          "rule": "R3",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12+ Visas/",
+          "text": "11.12+ Visas must be in the folder of 11.12."
+        }
+      ]
+    },
+    {
+      "name": "A file in a category",
+      "jdex": {
+        "10-19 Life admin/11 Me/Opening hours.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R3",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/Opening hours.md",
+          "text": "A category's folder must contain only its IDs."
+        }
+      ]
+    },
+    {
+      "name": "A numbered folder in a category that is not an ID",
+      "jdex": {
+        "10-19 Life admin/11 Me/2026 Photos/": null
+      },
+      "problems": [
+        {
+          "rule": "R3",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/2026 Photos/",
+          "text": "A category's folder must contain only its IDs."
+        }
+      ]
+    },
+    {
+      "name": "Two spaces before the title",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.11  Birth certificate.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R3",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.11  Birth certificate.md",
+          "text": "A category's folder must contain only its IDs."
+        }
+      ]
+    },
+    {
+      "name": "A work package's file with no parent ID",
+      "jdex": {
+        "W0000-9999 Work packages/W0013 Visa for Japan.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R4",
+          "level": "error",
+          "path": "W0000-9999 Work packages/W0013 Visa for Japan.md",
+          "text": "The W area's folder must contain only work packages and the archive."
+        }
+      ]
+    },
+    {
+      "name": "A work package's folder with no parent ID",
+      "jdex": {
+        "W0000-9999 Work packages/W0013 Visa for Japan/": null
+      },
+      "problems": [
+        {
+          "rule": "R4",
+          "level": "error",
+          "path": "W0000-9999 Work packages/W0013 Visa for Japan/",
+          "text": "The W area's folder must contain only work packages and the archive."
+        }
+      ]
+    },
+    {
+      "name": "An archive with no parent ID",
+      "jdex": {
+        "W0000-9999 Work packages/W0009 Archive/W0011~11.12 Passport renewal 2016.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R4",
+          "level": "error",
+          "path": "W0000-9999 Work packages/W0009 Archive/",
+          "text": "The W area's folder must contain only work packages and the archive."
+        }
+      ]
+    },
+    {
+      "name": "A file in the archive",
+      "jdex": {
+        "W0000-9999 Work packages/W0009~00.09 Archive/Readme.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R5",
+          "level": "error",
+          "path": "W0000-9999 Work packages/W0009~00.09 Archive/Readme.md",
+          "text": "The archive's folder must contain only work packages."
+        }
+      ]
+    },
+    {
+      "name": "An ID's folder in another ID",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos/": null
+      },
+      "problems": [
+        {
+          "rule": "R6",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos/",
+          "text": "14.33 must be in the folder of 14."
+        }
+      ]
+    },
+    {
       "name": "A file with the number of the ID, and no +",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
@@ -252,31 +364,29 @@
       },
       "problems": [
         {
-          "class": "file-name",
+          "rule": "R6",
           "level": "error",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos.md",
-          "text": "A file whose name starts with the number of an ID or a work package must be named 11.12+ Title."
+          "text": "A name that starts with the number of an ID or a work package must be 11.12+ Title."
         }
       ]
     },
     {
-      "rule": "R8",
-      "name": "A child's folder without its own file",
+      "name": "A folder with the number of the ID, and no +",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/": null
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos/": null
       },
       "problems": [
         {
-          "class": "missing-file",
+          "rule": "R6",
           "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/",
-          "text": "The folder must contain a file named 11.12+ Visas.md."
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos/",
+          "text": "A name that starts with the number of an ID or a work package must be 11.12+ Title."
         }
       ]
     },
     {
-      "rule": "R9",
       "name": "A child in a child",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
@@ -285,7 +395,7 @@
       },
       "problems": [
         {
-          "class": "file-name",
+          "rule": "R7",
           "level": "error",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/11.12+ Japan.md",
           "text": "A child's folder must contain only its own file and its notes."
@@ -293,7 +403,6 @@
       ]
     },
     {
-      "rule": "R10",
       "name": "A note in the folder of Notes",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
@@ -302,7 +411,7 @@
       },
       "problems": [
         {
-          "class": "place",
+          "rule": "R8",
           "level": "error",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/Opening hours.md",
           "text": "The folder of 11.12+ Notes must contain only its own file."
@@ -310,7 +419,52 @@
       ]
     },
     {
-      "rule": "R11",
+      "name": "A child in the folder of Notes",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/11.12+ Notes.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/11.12+ Japan.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R8",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/11.12+ Japan.md",
+          "text": "The folder of 11.12+ Notes must contain only its own file."
+        }
+      ]
+    },
+    {
+      "name": "A child's folder without its own file",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/": null
+      },
+      "problems": [
+        {
+          "rule": "R9",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/",
+          "text": "The folder must contain a file named 11.12+ Visas.md."
+        }
+      ]
+    },
+    {
+      "name": "A folder of Notes without its own file",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/": null
+      },
+      "problems": [
+        {
+          "rule": "R9",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/",
+          "text": "The folder must contain a file named 11.12+ Notes.md."
+        }
+      ]
+    },
+    {
       "name": "Two IDs with one number",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Driving licence.md": "",
@@ -318,7 +472,7 @@
       },
       "problems": [
         {
-          "class": "clash",
+          "rule": "R10",
           "level": "error",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
           "text": "The number 11.12 must be unique."
@@ -326,7 +480,81 @@
       ]
     },
     {
-      "rule": "R12",
+      "name": "Two archives",
+      "jdex": {
+        "W0000-9999 Work packages/W0009~00.09 Archive/W0011~11.12 Passport renewal 2016.md": "",
+        "W0000-9999 Work packages/W0009~00.09 Old/": null
+      },
+      "problems": [
+        {
+          "rule": "R10",
+          "level": "error",
+          "path": "W0000-9999 Work packages/W0009~00.09 Old/",
+          "text": "The number W0009 must be unique."
+        }
+      ]
+    },
+    {
+      "name": "One number in the W area and in the archive",
+      "jdex": {
+        "W0000-9999 Work packages/W0011~11.12 Visa for Japan.md": "",
+        "W0000-9999 Work packages/W0009~00.09 Archive/W0011~11.12 Passport renewal 2016.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R10",
+          "level": "error",
+          "path": "W0000-9999 Work packages/W0009~00.09 Archive/W0011~11.12 Passport renewal 2016.md",
+          "text": "The number W0011 must be unique."
+        }
+      ]
+    },
+    {
+      "name": "One number: a folder that contains its own file is read before a file",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Driving licence.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R10",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Driving licence.md",
+          "text": "The number 11.12 must be unique."
+        }
+      ]
+    },
+    {
+      "name": "One number: a file is read before a folder that does not contain its own file",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Driving licence/11.12+ Notes.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R10",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Driving licence/",
+          "text": "The number 11.12 must be unique."
+        }
+      ]
+    },
+    {
+      "name": "One name: a folder that contains a file is read before the file of the same name beside it",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R10",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
+          "text": "The number 11.12 must be unique."
+        }
+      ]
+    },
+    {
       "name": "Two children with one name",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
@@ -335,15 +563,104 @@
       },
       "problems": [
         {
-          "class": "clash",
+          "rule": "R11",
           "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/11.12+ Visas.md",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas.md",
           "text": "The name 11.12+ Visas must be unique."
         }
       ]
     },
     {
-      "rule": "R13",
+      "name": "Two children whose names differ only by case",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ visas.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/11.12+ Visas.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R11",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ visas.md",
+          "text": "The name 11.12+ visas must be unique."
+        }
+      ]
+    },
+    {
+      "name": "Two children whose names differ only by Unicode normalisation",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Café.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Café/11.12+ Café.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R11",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Café.md",
+          "text": "The name 11.12+ Café must be unique."
+        }
+      ]
+    },
+    {
+      "name": "A file in UTF-16",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": {
+          "base64": "//4tAC0ALQAKAGoAZAAtAGQAZQBzAGMAcgBpAHAAdABpAG8AbgA6ACAAUAByAG8AbwBmACAAbwBmACAAdwBoAGUAcgBlACAAeQBvAHUAIAB3AGUAcgBlACAAYgBvAHIAbgAgAGEAbgBkAC8AbwByACAAbABpAHYAZQAuAAoALQAtAC0ACgA="
+        }
+      },
+      "problems": [
+        {
+          "rule": "R12",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
+          "text": "The file must be UTF-8 text."
+        }
+      ]
+    },
+    {
+      "name": "Frontmatter that is not closed",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "---\njd-description: Proof of where you were born and/or live.\n"
+      },
+      "problems": [
+        {
+          "rule": "R13",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
+          "text": "The frontmatter must be closed with ---."
+        }
+      ]
+    },
+    {
+      "name": "Frontmatter that is not valid YAML",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "---\njd-description: Proof: where you were born and/or live\n---\n"
+      },
+      "problems": [
+        {
+          "rule": "R14",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
+          "text": "The frontmatter must be valid YAML keys and values."
+        }
+      ]
+    },
+    {
+      "name": "Text in an ID's file",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "The office is open on Saturdays.\n"
+      },
+      "problems": [
+        {
+          "rule": "R15",
+          "level": "warn",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
+          "text": "An ID's file must contain only properties."
+        }
+      ]
+    },
+    {
       "name": "Two labels with one name",
       "jdex": {
         "00-09 System/02 Labels/02.11 People/02.11 People.md": "",
@@ -353,7 +670,7 @@
       },
       "problems": [
         {
-          "class": "name",
+          "rule": "R16",
           "level": "warn",
           "path": "00-09 System/02 Labels/02.12 Family/02.12+ MGH.md",
           "text": "The name MGH must be unique in 01 and 02. 02.11+ MGH uses the same name."
@@ -361,143 +678,36 @@
       ]
     },
     {
-      "rule": "R14",
-      "name": "A file in UTF-16",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": {
-          "base64": "//4tAC0ALQAKAGoAZAAtAGQAZQBzAGMAcgBpAHAAdABpAG8AbgA6ACAAUAByAG8AbwBmACAAbwBmACAAdwBoAGUAcgBlACAAeQBvAHUAIAB3AGUAcgBlACAAYgBvAHIAbgAgAGEAbgBkAC8AbwByACAAbABpAHYAZQAuAAoALQAtAC0ACgA="
-        }
-      },
-      "problems": [
-        {
-          "class": "unreadable",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "The file must be UTF-8 text."
-        }
-      ]
-    },
-    {
-      "rule": "R15",
-      "name": "Frontmatter that is not closed",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "---\njd-description: Proof of where you were born and/or live.\n"
-      },
-      "problems": [
-        {
-          "class": "unreadable",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "The frontmatter must be closed with ---."
-        }
-      ]
-    },
-    {
-      "rule": "R16",
-      "name": "Frontmatter that is not valid YAML",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "---\njd-description: Proof: where you were born and/or live\n---\n"
-      },
-      "problems": [
-        {
-          "class": "unreadable",
-          "level": "error",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "The frontmatter must be valid YAML keys and values."
-        }
-      ]
-    },
-    {
-      "rule": "R17",
-      "name": "Text in an ID's file",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "The office is open on Saturdays.\n"
-      },
-      "problems": [
-        {
-          "class": "text",
-          "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "An ID's file must contain only properties."
-        }
-      ]
-    },
-    {
-      "rule": "R18",
-      "name": "A description in the text",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "> Proof of where you were born and/or live.\n"
-      },
-      "problems": [
-        {
-          "class": "description",
-          "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "The description must be in the property jd-description."
-        },
-        {
-          "class": "text",
-          "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "An ID's file must contain only properties."
-        }
-      ]
-    },
-    {
-      "rule": "R19",
-      "name": "Metadata in the text",
-      "jdex": {
-        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "- Related:\n\t- [[15.22 Travel insurance & claims]]\n- Owner: Alex\n\n- - -\n"
-      },
-      "problems": [
-        {
-          "class": "metadata-block",
-          "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "Metadata must be in properties."
-        },
-        {
-          "class": "text",
-          "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md",
-          "text": "An ID's file must contain only properties."
-        }
-      ]
-    },
-    {
-      "rule": "R20",
       "name": "A check-in without its heading",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "",
-        ".log/11.12/2026-12-29T000200Z.md": "Renewed the passport online.\n"
+        ".jd/log/11.12/2026-12-29T000200Z.md": "Renewed the passport online.\n"
       },
       "problems": [
         {
-          "class": "unreadable",
+          "rule": "R22",
           "level": "error",
-          "path": ".log/11.12/2026-12-29T000200Z.md",
+          "path": ".jd/log/11.12/2026-12-29T000200Z.md",
           "text": "The first line must be a heading such as `## 2026-12-29T00:02:00Z person=johnny`, and `end` must not be before the start."
         }
       ]
     },
     {
-      "rule": "R20",
       "name": "A check-in that ends before it starts",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "",
-        ".log/11.12/2026-12-29T000200Z.md": "## 2026-12-29T00:02:00Z person=alex end=2026-12-28T00:02:00Z\n"
+        ".jd/log/11.12/2026-12-29T000200Z.md": "## 2026-12-29T00:02:00Z person=alex end=2026-12-28T00:02:00Z\n"
       },
       "problems": [
         {
-          "class": "unreadable",
+          "rule": "R22",
           "level": "error",
-          "path": ".log/11.12/2026-12-29T000200Z.md",
+          "path": ".jd/log/11.12/2026-12-29T000200Z.md",
           "text": "The first line must be a heading such as `## 2026-12-29T00:02:00Z person=johnny`, and `end` must not be before the start."
         }
       ]
     },
     {
-      "rule": null,
       "name": "A files folder that is the same as the JDex",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -508,7 +718,6 @@
       "problems": []
     },
     {
-      "rule": "R21",
       "name": "A folder whose number is not in the JDex",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -519,15 +728,14 @@
       ],
       "problems": [
         {
-          "class": "files-folder",
+          "rule": "R17",
           "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.15 Tax file number",
+          "path": "10-19 Life admin/11 Me/11.15 Tax file number/",
           "text": "11.15 must be in the JDex."
         }
       ]
     },
     {
-      "rule": "R22",
       "name": "A folder in the folder of another category",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "",
@@ -540,15 +748,14 @@
       ],
       "problems": [
         {
-          "class": "files-folder",
+          "rule": "R18",
           "level": "warn",
-          "path": "10-19 Life admin/12 Home/11.12 Passports, residency, & citizenship",
+          "path": "10-19 Life admin/12 Home/11.12 Passports, residency, & citizenship/",
           "text": "The folder of 11.12 must be in the folder of 11."
         }
       ]
     },
     {
-      "rule": "R23",
       "name": "Two folders with one number",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -559,15 +766,14 @@
       ],
       "problems": [
         {
-          "class": "files-folder",
+          "rule": "R19",
           "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Passport",
+          "path": "10-19 Life admin/11 Me/11.12 Passport/",
           "text": "The folder of 11.12 must be unique. 10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship uses the same number."
         }
       ]
     },
     {
-      "rule": "R24",
       "name": "A folder with no title",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -577,15 +783,14 @@
       ],
       "problems": [
         {
-          "class": "files-folder",
+          "rule": "R20",
           "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12",
+          "path": "10-19 Life admin/11 Me/11.12/",
           "text": "The folder's name must contain the title of 11.12."
         }
       ]
     },
     {
-      "rule": "R25",
       "name": "A folder with another title",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -595,15 +800,14 @@
       ],
       "problems": [
         {
-          "class": "files-folder",
+          "rule": "R21",
           "level": "warn",
-          "path": "10-19 Life admin/11 Me/11.12 Travel documents",
+          "path": "10-19 Life admin/11 Me/11.12 Travel documents/",
           "text": "The folder's title must be the title of 11.12."
         }
       ]
     },
     {
-      "rule": null,
       "name": "A name after @ that does not exist",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
@@ -611,7 +815,7 @@
       },
       "problems": [
         {
-          "class": "missing-name",
+          "rule": "N3",
           "level": "info",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ @Bob Visa.md",
           "text": "@Bob does not exist in 01 or 02."
@@ -619,7 +823,6 @@
       ]
     },
     {
-      "rule": null,
       "name": "An ID without a folder in the files folder",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -629,9 +832,9 @@
       ],
       "problems": [
         {
-          "class": "no-folder",
+          "rule": "N4",
           "level": "info",
-          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/",
           "text": "No folder exists for 11.12."
         }
       ]

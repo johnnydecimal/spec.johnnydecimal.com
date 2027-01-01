@@ -8,9 +8,9 @@ The specification of a Johnny.Decimal system as files and folders.
 
 ## [tests/cases.json](tests/cases.json)
 
-Test cases for each rule of the specification. A program that reads a system can run them to check that it conforms.
+Test cases for each rule of the specification. A program that reports Problems can run them to check that it reports the same Problems.
 
-Each case contains the files of a JDex and the Problems that they cause. In `jdex`, a key is a path, and its value is the contents of the file. The value is `null` for an empty folder, and `{"base64": "…"}` for a file that is not UTF-8. `files-folder` lists the folders in the files folder, if the case requires one. `problems` is empty if the files break no rule. The class, the level and the path of each Problem must be the same. The words of `text` can differ.
+Each case contains the files of a JDex and the Problems that they cause. In `jdex`, a key is a path, and its value is the contents of the file. The value is `null` for an empty folder, and `{"base64": "…"}` for a file that is not UTF-8. `files-folder` lists the folders in the files folder, if the case requires one. `problems` is empty if the files break no rule. The rule, the level and the path of each Problem must be the same. The order of the Problems and the words of `text` can differ. The path of a folder ends with `/`.
 
 ## [Changelog](CHANGELOG.md)
 

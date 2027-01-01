@@ -10,12 +10,18 @@ One entry per version, newest first. Versions are [Semantic Versioning 2.0.0](ht
 
 ### Breaking
 
-- `specification.md` is replaced. It now specifies a system as files and folders (#12), in 25 numbered rules, each with an example of the Problem and its resolution. It no longer specifies a system independently of a medium, and no longer defines conformance classes.
+- `specification.md` is replaced. It now specifies a system as a folder of Markdown files (#12), in 22 numbered rules, each with an example of the Problem and the resolution. It no longer specifies a system independently of a medium.
+- The conformance classes are replaced by one definition: a program is compatible if it reads this folder and can export it.
+- The specification is divided into a core and optional parts: labels and locations, the files folder, and the folder `.jd/`.
 - The plain-text index and the JSON representations are removed.
 - The sub-note, `11.14) Title`, is removed. A note of an ID or a work package is a file without a number, in the folder of that item.
 - A child of a work package is `W0012+ Title`, without the parent ID. 0.2.0 permitted only `W0012~11.14) Title`.
 - A child can contain properties, and can contain notes if it is a folder.
 - 14 more keys that start with `jd-` are defined. 0.2.0 defined only `jd-header`.
+- A comparison of two names ignores case (#19). In 0.2.0, it was case-sensitive.
+- A title can contain any character. 0.2.0 did not permit `/ \ : * ? " < > | # ^ [ ]`, or a period at the end. A program that writes now replaces the characters that a file name cannot contain on macOS, Linux or Windows, and `jd-title` contains the full title.
+- A title can be longer than 200 bytes. The title in the name cannot.
+- The parent ID of a work package can be an ID that does not exist. In 0.2.0, the ID was required to exist.
 
 ### Compatible
 
