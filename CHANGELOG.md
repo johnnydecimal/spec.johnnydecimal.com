@@ -27,6 +27,10 @@ One entry per version, newest first. Versions are [Semantic Versioning 2.0.0](ht
 
 - `tests/cases.json` contains test cases for each rule (#30).
 
+### Editorial
+
+- `ai_disclosure.md` is replaced. It describes how 0.3.0 was written.
+
 ## 0.2.0 – 2026-08-11
 
 ### Breaking
