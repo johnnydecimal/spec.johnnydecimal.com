@@ -1,3 +1,5 @@
+> The specification is written by Claude, an AI from Anthropic. See the [AI disclosure](ai_disclosure.md).
+
 # Johnny.Decimal system specification
 
 This repository contains:
@@ -18,7 +20,7 @@ What changed in each version.
 
 ## [AI disclosure](ai_disclosure.md)
 
-AI was used in the creation of this spec. If you care about that, read about it here.
+What Claude wrote, what Johnny did, and how the text was checked.
 
 ## [Licence](LICENSE)
 

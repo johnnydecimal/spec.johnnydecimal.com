@@ -1,14 +1,14 @@
-> Written by Claude.
+> Written by Claude, an AI from Anthropic. Johnny Noble decided the rules. See the [AI disclosure](ai_disclosure.md).
 
 # Johnny.Decimal on disk
 
-| Field         | Value                          |
-| ------------- | ------------------------------ |
-| Version       | 0.3.0                          |
-| Date          | 2027-01-01                     |
-| Status        | Draft                          |
-| Canonical URL | https://spec.johnnydecimal.com |
-| Licence       | [CC BY 4.0](LICENSE)           |
+| Field         | Value                                                   |
+| ------------- | ------------------------------------------------------- |
+| Version       | 0.3.0                                                   |
+| Date          | 2027-01-01                                              |
+| Status        | Draft                                                   |
+| Canonical URL | https://github.com/johnnydecimal/spec.johnnydecimal.com |
+| Licence       | [CC BY 4.0](LICENSE)                                    |
 
 The version number is that of [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). While the major version is 0, any change can be breaking. [CHANGELOG.md](CHANGELOG.md) lists the changes.
 
