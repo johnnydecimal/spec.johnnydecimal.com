@@ -756,6 +756,24 @@
       ]
     },
     {
+      "name": "The folder of an ID in the folder of an area",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
+      },
+      "files-folder": [
+        "10-19 Life admin/11 Me",
+        "10-19 Life admin/11.12 Passports, residency, & citizenship"
+      ],
+      "problems": [
+        {
+          "rule": "R18",
+          "level": "warn",
+          "path": "10-19 Life admin/11.12 Passports, residency, & citizenship/",
+          "text": "The folder of 11.12 must be in the folder of 11."
+        }
+      ]
+    },
+    {
       "name": "Two folders with one number",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""

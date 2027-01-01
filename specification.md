@@ -60,7 +60,7 @@ W0000-9999 Work packages/                           W area
 - Notes is the child with the title `Notes`. It contains the text of its ID or work package, and does not contain notes.
 - A note contains only text.
 - The IDs `AC.00` to `AC.09` are the standard zeros. The first ID of a category is `AC.11`. `W0000` to `W0010` are reserved, and the first work package is `W0011`. A program does not assign a lower number as the next number. An item that uses one is valid.
-- `AC.00` contains the properties of its category. `A0.00` contains the properties of its area and its category. `00.00` contains the properties of the system, area 00-09 and category 00.
+- `AC.00` contains the properties of its category. `A0.00` contains the properties of its area and its category: `jd-description` and `jd-emoji` apply to both. `00.00` contains the properties of the system, area 00-09 and category 00.
 - Area `00-09` is for the management of the system.
 
 ## 3. Names
@@ -79,7 +79,7 @@ In a format, `AC` and `ID` are each two digits, and `A` and `n` are each one dig
 | Note         | `Title`                          | `Opening hours`                             |
 
 - In `A0-A9`, the two `A` digits are the same.
-- The `AC.ID` after the `~` is the work package's parent ID.
+- The `AC.ID` after the `~` is the work package's parent ID. The parent ID is not required to be in the JDex.
 - `W0009` is the number of the archive only, and not of a work package.
 - One space precedes the title. The title does not start with a space.
 - Two names are the same if they are equal in Unicode NFC after Unicode default case folding.
@@ -217,7 +217,7 @@ jd-located-at:
 | `jd-last-work-package` | a YAML number: the highest that was assigned, also to a deleted work package. `12` is `W0012`. | the system, in `00.00`                          |
 | `jd-site-system`       | `las` or `sbs`, if the system is a copy of one from johnnydecimal.com                      | the system, in `00.00`                              |
 
-The first line of a note is its title, as a heading: `# Opening hours`. Notes and the other children do not require this line.
+The first line of a note is its title, as a heading: `# Opening hours`. The characters of the title are not escaped. Notes and the other children do not require this line.
 
 **R12. A file must be UTF-8 text.**
 
@@ -428,6 +428,6 @@ A notice is a Problem that is not a broken rule:
 - **N1**: the operating system denies access to a file or a folder. The text is the operating system's error. Resolution: change the permissions.
 - **N2**: The files folder cannot be found, or cannot be read. Resolution: connect the drive, or choose the folder again.
 - **N3**: @Bob does not exist in 01 or 02. Resolution: create the location or the label, or none.
-- **N4**, for an area, a category or an ID, but not for a Header: No folder exists for 11.12. Resolution: create the folder in the files folder, or none.
+- **N4**: No folder exists for 11.12. N4 applies to each area, each category and each ID, except a Header, if no folder in the files folder uses the number. A folder that breaks R18 uses the number. Resolution: create the folder in the files folder, or none.
 
 The path of a Problem is that of the item's own file, or of the item's folder if the folder does not contain that file. The path of a folder ends with `/`. The path for N4 is that of the folder that does not exist. The path of an item in the files folder starts at the top of the files folder.
