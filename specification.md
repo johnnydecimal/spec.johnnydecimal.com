@@ -51,7 +51,7 @@ W0000-9999 Work packages/                           W area
 .jdignore                                           section 3
 ```
 
-- The system's folder is the JDex. The folders directly in it are at the top.
+- The system's folder is the JDex.
 - An area, a category, the W area and the archive are folders.
 - An ID, a work package or a child is one file, or a folder. In the folder, the file of the same name is its *own file*.
 - An ID or a work package that contains a child or a note is a folder. A child that contains a note is a folder.
@@ -59,7 +59,7 @@ W0000-9999 Work packages/                           W area
 - The own file of a child contains its properties and its text. In a folder, this file is required.
 - Notes is the child with the title `Notes`. It contains the text of its ID or work package, and does not contain notes.
 - A note contains only text.
-- The IDs `AC.00` to `AC.09` are the standard zeros. The first ID of a category is `AC.11`. `W0000` to `W0010` are reserved, and the first work package is `W0011`. A program does not assign a lower number as the next number. An item that uses one is valid.
+- The IDs `AC.00` to `AC.09` are the standard zeros. The first ID of a category is `AC.11`. `W0000` to `W0010` are reserved, and the first work package is `W0011`. A program does not assign a lower number as the next number. An item that uses one is valid. An item with a reserved number has the format of a work package, such as `W0003~00.03 Templates`.
 - `AC.00` contains the properties of its category. `A0.00` contains the properties of its area and its category: `jd-description` and `jd-emoji` apply to both. `00.00` contains the properties of the system, area 00-09 and category 00.
 - Area `00-09` is for the management of the system.
 
@@ -89,11 +89,11 @@ In a format, `AC` and `ID` are each two digits, and `A` and `n` are each one dig
 
 A program reads the files with the extension `.md`. It ignores these files and folders, and all that they contain:
 
-- A file or a folder whose name starts with `.`, except `.jd/` and `.jdignore` at the top.
+- A file or a folder whose name starts with `.`, except `.jd/` and `.jdignore` directly in the system's folder.
 - A file or a folder that matches a pattern in `.jdignore`.
-- A file or a folder in a place where no rule in section 4 applies to it, such as `Welcome.md` at the top or `Photos/` in a category.
+- A file or a folder in a place where no rule in section 4 applies to it, such as `Welcome.md` in the system's folder or `Photos/` in a category.
 
-`.jdignore` contains one pattern on each line. A pattern is that of the POSIX function `fnmatch` with no flags, so `*` also matches `/`. It is matched against the path from the top, and against the name. An empty line, a line that starts with `#`, and a `/` at the end of a pattern are ignored.
+`.jdignore` contains one pattern on each line. A pattern is that of the POSIX function `fnmatch` with no flags, so `*` also matches `/`. It is matched against the path from the system's folder, and against the name. An empty line, a line that starts with `#`, and a `/` at the end of a pattern are ignored.
 
 ## 4. Places
 
@@ -105,11 +105,11 @@ R1 to R8 each apply to one kind of folder. An item in the wrong place breaks the
 | R2 to R5 | all                                      | the name is numbered                           |
 | R6 to R8 | all                                      | the name starts with an ID's number            |
 
-**R1. The top must contain only areas and the W area.**
+**R1. The system's folder must contain only areas and the W area.**
 
 - Problem: `11.11 Birth certificate.md`: 11.11 must be in the folder of 11.
 - Resolution: move the file. `10-19 Life admin/11 Me/11.11 Birth certificate.md`
-- Problem: `10-18 Life admin/`: The top must contain only areas and the W area.
+- Problem: `10-18 Life admin/`: The system's folder must contain only areas and the W area.
 - Resolution: rename the folder. `10-19 Life admin/`
 
 **R2. An area's folder must contain only its categories.**
@@ -128,7 +128,7 @@ R1 to R8 each apply to one kind of folder. An item in the wrong place breaks the
 
 **R4. The W area's folder must contain only work packages and the archive.**
 
-- Problem: `W0000-9999 Work packages/W0013 Visa for Japan.md`: The W area's folder must contain only work packages and the archive.
+- Problem: `W0000-9999 Work packages/W0013 Visa for Japan.md`: A name in the W area must be in the format W0011~11.12 Title.
 - Resolution: add the parent ID to the name. `W0000-9999 Work packages/W0013~11.12 Visa for Japan.md`
 
 **R5. The archive's folder must contain only work packages.**
@@ -367,7 +367,7 @@ A program uses the folder that does not break R21. If there is none, or more tha
 
 ## 10. The folder `.jd/`
 
-`.jd/` is at the top of the system. Each folder in it is optional, and a program ignores all other files and folders in it.
+`.jd/` is in the system's folder. Each folder in it is optional, and a program ignores all other files and folders in it.
 
 | Folder        | Contains                                          | File                                     |
 | ------------- | ------------------------------------------------- | ---------------------------------------- |
@@ -430,4 +430,4 @@ A notice is a Problem that is not a broken rule:
 - **N3**: @Bob does not exist in 01 or 02. Resolution: create the location or the label, or none.
 - **N4**: No folder exists for 11.12. N4 applies to each area, each category and each ID, except a Header, if no folder in the files folder uses the number. A folder that breaks R18 uses the number. Resolution: create the folder in the files folder, or none.
 
-The path of a Problem is that of the item's own file, or of the item's folder if the folder does not contain that file. The path of a folder ends with `/`. The path for N4 is that of the folder that does not exist. The path of an item in the files folder starts at the top of the files folder.
+The path of a Problem is that of the item's own file, or of the item's folder if the folder does not contain that file. The path of a folder ends with `/`. The path for N4 is that of the folder that does not exist. The path of an item in the files folder starts at the files folder.

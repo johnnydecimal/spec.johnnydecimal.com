@@ -31,7 +31,7 @@
       "problems": []
     },
     {
-      "name": "A program ignores a file at the top whose name is not numbered",
+      "name": "A program ignores a file in the system's folder whose name is not numbered",
       "jdex": {
         "Welcome.md": "",
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
@@ -76,7 +76,7 @@
       "problems": []
     },
     {
-      "name": "A category at the top",
+      "name": "A category in the system's folder",
       "jdex": {
         "12 Home/": null
       },
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "A work package's folder at the top",
+      "name": "A work package's folder in the system's folder",
       "jdex": {
         "W0012~11.12 Passport renewal/": null
       },
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "name": "An ID at the top",
+      "name": "An ID in the system's folder",
       "jdex": {
         "11.11 Birth certificate.md": ""
       },
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "A folder at the top with a typing error in the number of an area",
+      "name": "A folder in the system's folder with a typing error in the number of an area",
       "jdex": {
         "10-18 Life admin/11 Me/11.11 Birth certificate.md": ""
       },
@@ -127,7 +127,7 @@
           "rule": "R1",
           "level": "error",
           "path": "10-18 Life admin/",
-          "text": "The top must contain only areas and the W area."
+          "text": "The system's folder must contain only areas and the W area."
         }
       ]
     },
@@ -155,7 +155,7 @@
           "rule": "R2",
           "level": "error",
           "path": "10-19 Life admin/20-29 Finance/",
-          "text": "20-29 must be at the top of the system."
+          "text": "20-29 must be in the system's folder."
         }
       ]
     },
@@ -295,7 +295,7 @@
           "rule": "R4",
           "level": "error",
           "path": "W0000-9999 Work packages/W0013 Visa for Japan.md",
-          "text": "The W area's folder must contain only work packages and the archive."
+          "text": "A name in the W area must be in the format W0011~11.12 Title."
         }
       ]
     },
@@ -309,7 +309,7 @@
           "rule": "R4",
           "level": "error",
           "path": "W0000-9999 Work packages/W0013 Visa for Japan/",
-          "text": "The W area's folder must contain only work packages and the archive."
+          "text": "A name in the W area must be in the format W0011~11.12 Title."
         }
       ]
     },
@@ -323,7 +323,7 @@
           "rule": "R4",
           "level": "error",
           "path": "W0000-9999 Work packages/W0009 Archive/",
-          "text": "The W area's folder must contain only work packages and the archive."
+          "text": "A name in the W area must be in the format W0011~11.12 Title."
         }
       ]
     },
