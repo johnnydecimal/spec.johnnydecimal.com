@@ -4,7 +4,7 @@ This repository contains:
 
 ## [specification.md](specification.md)
 
-An implementation-agnostic specification of the Johnny.Decimal system.
+The specification of a Johnny.Decimal system as files and folders.
 
 ## [representations/](representations/)
 

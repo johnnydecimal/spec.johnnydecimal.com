@@ -2,6 +2,16 @@
 
 One entry per version, newest first. Each entry groups its changes as the core specification's Versioning section defines them: breaking, compatible, editorial.
 
+## 0.3.0 – 2027-01-01
+
+### Breaking
+
+- `specification.md` is replaced. It now specifies a system as files and folders (#12), in 25 numbered rules, each with an example of the Problem and its resolution. It no longer specifies a system independently of a medium, and no longer defines conformance classes.
+- The sub-note, `11.14) Title`, is removed. A note of an ID or a work package is a file without a number, in the folder of that item.
+- A child of a work package is `W0012+ Title`, without the parent ID. 0.2.0 permitted only `W0012~11.14) Title`.
+- A child can contain properties, and can contain notes if it is a folder.
+- 14 more keys that start with `jd-` are defined. 0.2.0 defined only `jd-header`.
+
 ## 0.2.0 – 2026-08-11
 
 ### Breaking
