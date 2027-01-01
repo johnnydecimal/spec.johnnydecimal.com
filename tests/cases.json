@@ -809,6 +809,16 @@
       ]
     },
     {
+      "name": "A folder whose title differs only in case and an emoji",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
+      },
+      "files-folder": [
+        "10-19 Life admin/11 Me/11.12 ❤️ passports, residency, & citizenship"
+      ],
+      "problems": []
+    },
+    {
       "name": "A folder with another title",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""

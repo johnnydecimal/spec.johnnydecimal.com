@@ -308,7 +308,7 @@ A title can contain any character. In the name, a program replaces these:
 | `[` `]` `#` `^`, in the title of a note | deleted         |
 | `.` or an ID's number, at the start of the title of a note | deleted |
 
-One space then replaces two or more, and each space or period at the end is deleted. If the title is longer than 200 bytes in UTF-8, the characters after 200 bytes are deleted. If no character remains, the title in the name is `Untitled`.
+One space then replaces two or more, and each space at the start, and each space or period at the end, is deleted. If the title is longer than 200 bytes in UTF-8, the characters after 200 bytes are deleted. If no character remains, the title in the name is `Untitled`.
 
 If these replacements do not convert `jd-title` to the title in the name, a program ignores `jd-title`: another program renamed the file.
 
@@ -360,7 +360,7 @@ A program uses the folder that does not break R21. If there is none, or more tha
 - Problem: `10-19 Life admin/11 Me/11.12/`: The folder's name must contain the title of 11.12.
 - Resolution: rename the folder. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/`
 
-**R21. The title of a folder must be the title in the JDex, or the full title.** Case, and the characters in the Unicode categories So, Sk, Me and Cf, such as emoji, are ignored.
+**R21. The title of a folder must be the title in the JDex, or the full title.** Case, the characters in the Unicode categories So, Sk, Me and Cf, such as emoji, and variation selectors are ignored.
 
 - Problem: `10-19 Life admin/11 Me/11.12 Travel documents/`: The folder's title must be the title of 11.12.
 - Resolution: rename the folder, or the ID. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/`
@@ -374,6 +374,8 @@ A program uses the folder that does not break R21. If there is none, or more tha
 | `.jd/agents/` | the memory of AI agents                           | `.jd/agents/11.12/<computer>.md`         |
 | `.jd/log/`    | check-ins: time worked on an ID or a work package | `.jd/log/11.12/2026-12-29T000200Z.md`    |
 | `.jd/trash/`  | deleted items, for 30 days                        | `.jd/trash/2026-11-30T100400Z/11.12 Passports, residency, & citizenship.md` |
+
+In the trash, a folder `.jd/` in the same folder contains the memory and the check-ins of the deleted item, and of all items in that item: `.jd/trash/2026-11-30T100400Z/.jd/log/11.12 Passports, residency, & citizenship/11.12/2026-12-29T000200Z.md`.
 
 `agents/` and `log/` contain a folder for each address. In `log/`, an address is an ID or a work package: `11.12`, `W0012~11.12`. In `agents/`, an address can also be a child, a category, an area or the system: `11.12+ Visas`, `11`, `10-19`, `system`.
 
