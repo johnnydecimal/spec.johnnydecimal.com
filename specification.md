@@ -19,23 +19,23 @@ Each rule contains the word *must*, and is numbered R1 to R25. A Problem is a br
 ## 1. Layout
 
 ```
-10-19 Life admin/                          area
-  11 Me/                                   category
-    11.00 JDex for category 11.md          standard zero: the category's properties
-    11.11 Birth certificate.md             ID, as a file
-    11.12 Passport/                        ID, as a folder
-      11.12 Passport.md                    the ID's own file: its properties
-      11.12+ Notes.md                      Notes: the ID's text
-      11.12+ Renewal 2026.md               child, as a file
-      11.12+ Visas/                        child, as a folder
-        11.12+ Visas.md                    the child's own file: its properties and text
-        2026-12-30 Japan.md                note of the child
-      Opening hours.md                     note of the ID
-W0000-9999 Work packages/                  W area
-  W0012~11.12 Passport renewal.md          work package, as a file or a folder
-  W0009 Archive/                           archive
-    W0011~11.12 Passport renewal 2016.md   archived work package
-.agents/  .log/  .trash/                   section 7
+10-19 Life admin/                                   area
+  11 Me/                                            category
+    11.00 JDex for category 11.md                   standard zero: the category's properties
+    11.11 Birth certificate.md                      ID, as a file
+    11.12 Passports, residency, & citizenship/      ID, as a folder
+      11.12 Passports, residency, & citizenship.md  the ID's own file: its properties
+      11.12+ Notes.md                               Notes: the ID's text
+      11.12+ Renewal 2026.md                        child, as a file
+      11.12+ Visas/                                 child, as a folder
+        11.12+ Visas.md                             the child's own file: its properties and text
+        2026-12-30 Japan.md                         note of the child
+      Opening hours.md                              note of the ID
+W0000-9999 Work packages/                           W area
+  W0012~11.12 Passport renewal.md                   work package, as a file or a folder
+  W0009 Archive/                                    archive
+    W0011~11.12 Passport renewal 2016.md            archived work package
+.agents/  .log/  .trash/                            section 7
 ```
 
 - An ID, a work package, Notes or a child is one file, or a folder. In the folder, the file of the same name is its *own file*.
@@ -52,17 +52,17 @@ W0000-9999 Work packages/                  W area
 
 In a format, `AC` and `ID` are each two digits, and `A` and `n` are each one digit.
 
-| Item         | Format                           | Example                            |
-| ------------ | -------------------------------- | ---------------------------------- |
-| Area         | `A0-A9 Title`                    | `10-19 Life admin`                 |
-| Category     | `AC Title`                       | `11 Me`                            |
-| ID           | `AC.ID Title`                    | `11.12 Passport`                   |
-| W area       | `W0000-9999 Title`               | `W0000-9999 Work packages`         |
-| Work package | `Wnnnn~AC.ID Title`              | `W0012~11.12 Passport renewal`     |
-| Archive      | `W0009 Title`                    | `W0009 Archive`                    |
-| Notes        | `AC.ID+ Notes` or `Wnnnn+ Notes` | `11.12+ Notes`                     |
-| Child        | `AC.ID+ Title` or `Wnnnn+ Title` | `11.12+ Visas`, `W0012+ Checklist` |
-| Note         | `Title`                          | `Opening hours`                    |
+| Item         | Format                           | Example                                     |
+| ------------ | -------------------------------- | ------------------------------------------- |
+| Area         | `A0-A9 Title`                    | `10-19 Life admin`                          |
+| Category     | `AC Title`                       | `11 Me`                                     |
+| ID           | `AC.ID Title`                    | `11.12 Passports, residency, & citizenship` |
+| W area       | `W0000-9999 Title`               | `W0000-9999 Work packages`                  |
+| Work package | `Wnnnn~AC.ID Title`              | `W0012~11.12 Passport renewal`              |
+| Archive      | `W0009 Title`                    | `W0009 Archive`                             |
+| Notes        | `AC.ID+ Notes` or `Wnnnn+ Notes` | `11.12+ Notes`                              |
+| Child        | `AC.ID+ Title` or `Wnnnn+ Title` | `11.12+ Visas`, `W0012+ Checklist`          |
+| Note         | `Title`                          | `Opening hours`                             |
 
 - In `A0-A9`, the two `A` digits are the same.
 - The `AC.ID` after the `~` is the work package's parent ID.
@@ -109,7 +109,7 @@ A program ignores any other folder, each hidden file or folder that is not in se
 **R4. An area's folder must contain only categories.**
 
 - Problem: `10-19 Life admin/Opening hours.md`: An area's folder must contain only categories.
-- Resolution: move an ID to its category, and any other file to the folder of an ID. `10-19 Life admin/11 Me/11.12 Passport/Opening hours.md`
+- Resolution: move an ID to its category, and any other file to the folder of an ID. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/Opening hours.md`
 
 **R5. A category's folder must contain only its IDs.**
 
@@ -123,35 +123,35 @@ A program ignores any other folder, each hidden file or folder that is not in se
 
 **R7. In an ID or a work package, a file name that starts with the number of an ID or a work package must be the name of a child of that ID or work package.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passport/11.12) Photos.md`: A file whose name starts with the number of an ID or a work package must be named 11.12+ Title.
-- Resolution: rename the file, or move the file to the ID that the name contains. `10-19 Life admin/11 Me/11.12 Passport/11.12+ Photos.md`
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos.md`: A file whose name starts with the number of an ID or a work package must be named 11.12+ Title.
+- Resolution: rename the file, or move the file to the ID that the name contains. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Photos.md`
 
 **R8. A child that is a folder must contain its own file.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas/`: The folder must contain a file named 11.12+ Visas.md.
-- Resolution: create the file. An empty file is valid. `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas/11.12+ Visas.md`
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/`: The folder must contain a file named 11.12+ Visas.md.
+- Resolution: create the file. An empty file is valid. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/11.12+ Visas.md`
 
 **R9. A child's folder must contain only its own file and its notes.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas/11.12+ Japan.md`: A child's folder must contain only its own file and its notes.
-- Resolution: move the file up one folder, or delete the number from the name. `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas/Japan.md`
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/11.12+ Japan.md`: A child's folder must contain only its own file and its notes.
+- Resolution: move the file up one folder, or delete the number from the name. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/Japan.md`
 
 **R10. The folder of Notes must contain only its own file.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passport/11.12+ Notes/Opening hours.md`: The folder of 11.12+ Notes must contain only its own file.
-- Resolution: move the file up one folder. `10-19 Life admin/11 Me/11.12 Passport/Opening hours.md`
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Notes/Opening hours.md`: The folder of 11.12+ Notes must contain only its own file.
+- Resolution: move the file up one folder. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/Opening hours.md`
 
 ## 4. Numbers and names that are unique
 
 **R11. The number of an area, a category, an ID or a work package must be unique.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passport.md`, and `11.12 Driving licence.md` in the same folder: The number 11.12 must be unique.
-- Resolution: assign another number to one of the two: for an ID, the lowest from `AC.11` that no ID and no folder in the files folder uses, and for a work package, one more than the highest. `10-19 Life admin/11 Me/11.13 Passport.md`
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md`, and `11.12 Driving licence.md` in the same folder: The number 11.12 must be unique.
+- Resolution: assign another number to one of the two: for an ID, the lowest from `AC.11` that no ID and no folder in the files folder uses, and for a work package, one more than the highest. `10-19 Life admin/11 Me/11.13 Passports, residency, & citizenship.md`
 
 **R12. The name of a child must be unique.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas/11.12+ Visas.md`, and `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas.md`: The name 11.12+ Visas must be unique.
-- Resolution: rename one of the two, or merge the two files. `10-19 Life admin/11 Me/11.12 Passport/11.12+ Visas 2016/11.12+ Visas 2016.md`
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas/11.12+ Visas.md`, and `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas.md`: The name 11.12+ Visas must be unique.
+- Resolution: rename one of the two, or merge the two files. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Visas 2016/11.12+ Visas 2016.md`
 
 - A location is an ID in category 01, or a child of that ID. A label is an ID in category 02, or a child of that ID. The standard zeros (`01.00` to `01.09`, `02.00` to `02.09`), Notes and Headers are excluded.
 - `@` and a name refer to a location or a label. `_` replaces each space: `@Tool_shelf` refers to `01.11+ Tool shelf`.
@@ -170,14 +170,14 @@ A file is frontmatter, then text. Both are optional, and an empty file is valid.
 
 ```
 ---
-jd-description: Passports for the family.
+jd-description: Proof of where you were born and/or live.
 jd-keywords:
   - travel document
 jd-urls:
   - https://example.com/forms
   - "[Passport office](https://example.com/passports)"
 jd-related:
-  - "[[15.21 Travel insurance]]"
+  - "[[15.22 Travel insurance & claims]]"
 jd-located-at:
   - "[[01.11+ Tool shelf]]"
 ---
@@ -203,33 +203,33 @@ jd-located-at:
 
 **R14. A file must be UTF-8 text.**
 
-- Problem: `11.12 Passport.md`, saved as UTF-16: The file must be UTF-8 text.
+- Problem: `11.12 Passports, residency, & citizenship.md`, saved as UTF-16: The file must be UTF-8 text.
 - Resolution: save the file as UTF-8.
 
 **R15. The frontmatter must be closed with `---`.**
 
-- Problem: `11.12 Passport.md`: The frontmatter must be closed with ---.
+- Problem: `11.12 Passports, residency, & citizenship.md`: The frontmatter must be closed with ---.
 
 	```
 	---
-	jd-description: Passports for the family.
+	jd-description: Proof of where you were born and/or live.
 	```
 
 - Resolution: add the closing line.
 
 	```
 	---
-	jd-description: Passports for the family.
+	jd-description: Proof of where you were born and/or live.
 	---
 	```
 
 **R16. The frontmatter must be valid YAML keys and values.**
 
-- Problem: `11.12 Passport.md`: The frontmatter must be valid YAML keys and values.
+- Problem: `11.12 Passports, residency, & citizenship.md`: The frontmatter must be valid YAML keys and values.
 
 	```
 	---
-	jd-description: Passports: the family's
+	jd-description: Proof: where you were born and/or live
 	---
 	```
 
@@ -237,56 +237,56 @@ jd-located-at:
 
 	```
 	---
-	jd-description: "Passports: the family's"
+	jd-description: "Proof: where you were born and/or live"
 	---
 	```
 
 **R17. The own file of an ID or a work package must contain only properties.**
 
-- Problem: `11.12 Passport.md`: An ID's file must contain only properties.
+- Problem: `11.12 Passports, residency, & citizenship.md`: An ID's file must contain only properties.
 
 	```
 	The office is open on Saturdays.
 	```
 
-- Resolution: convert the ID to a folder, and move the text to `11.12 Passport/11.12+ Notes.md`.
+- Resolution: convert the ID to a folder, and move the text to `11.12 Passports, residency, & citizenship/11.12+ Notes.md`.
 
 R17 and R18 do not apply to a child. In the file of an ID or a work package, text that breaks R18 or R19 also breaks R17. Resolve R19 first, then R18, then R17.
 
 **R18. The description must be in the property `jd-description`.**
 
-- Problem: `11.12 Passport.md`: The description must be in the property jd-description.
+- Problem: `11.12 Passports, residency, & citizenship.md`: The description must be in the property jd-description.
 
 	```
-	> Passports for the family.
+	> Proof of where you were born and/or live.
 	```
 
 - Resolution: move the description to the property.
 
 	```
 	---
-	jd-description: Passports for the family.
+	jd-description: Proof of where you were born and/or live.
 	---
 	```
 
 **R19. Metadata must be in properties.**
 
-- Problem: `11.12 Passport.md`: Metadata must be in properties.
+- Problem: `11.12 Passports, residency, & citizenship.md`: Metadata must be in properties.
 
 	```
 	- Related:
-		- [[15.21 Travel insurance]]
+		- [[15.22 Travel insurance & claims]]
 	- Owner: Alex
 
 	- - -
 	```
 
-- Resolution: convert the ID to a folder. Move Related, URL and Location to `jd-related`, `jd-urls` and `jd-located-at`, and all other lines to a note, `11.12 Passport/Imported properties.md`.
+- Resolution: convert the ID to a folder. Move Related, URL and Location to `jd-related`, `jd-urls` and `jd-located-at`, and all other lines to a note, `11.12 Passports, residency, & citizenship/Imported properties.md`.
 
 	```
 	---
 	jd-related:
-	  - "[[15.21 Travel insurance]]"
+	  - "[[15.22 Travel insurance & claims]]"
 	---
 	```
 
@@ -295,7 +295,7 @@ R17 and R18 do not apply to a child. In the file of an ID or a work package, tex
 A link is the name of an item in double square brackets, and not the `jd-title`. In a link to a note, the name of the item that contains the note precedes it. `#` precedes a heading.
 
 ```
-[[11.12 Passport]]
+[[11.12 Passports, residency, & citizenship]]
 [[11.12+ Visas]]
 [[11.12+ Visas/2026-12-30 Japan]]
 [[11.12+ Notes#Renewal]]
@@ -311,7 +311,7 @@ These folders are at the top of the system, and are optional. `.agents/` and `.l
 | ---------- | ----------------------------- | --------------------------------------- |
 | `.agents/` | the memory of AI agents       | `.agents/11.12/<computer>.md`           |
 | `.log/`    | check-ins: time worked on an ID or a work package | `.log/11.12/2026-12-29T000200Z.md` |
-| `.trash/`  | deleted items, for 30 days    | `.trash/2026-11-30T100400Z/11.12 Passport.md` |
+| `.trash/`  | deleted items, for 30 days    | `.trash/2026-11-30T100400Z/11.12 Passports, residency, & citizenship.md` |
 
 All times are UTC. A value of `person` or `agent` is in lower case, and `_` replaces each space.
 
@@ -349,9 +349,9 @@ Renewed the passport online.
 
 ## 8. Files folder
 
-The files folder is a second folder, and contains all files that are not Markdown, such as a PDF. It contains folders for areas, categories and IDs. The layout and the names are those of the JDex: `10-19 Life admin/11 Me/11.12 Passport/`. Each folder is optional. The names of the files are free. A program ignores any other folder.
+The files folder is a second folder, and contains all files that are not Markdown, such as a PDF. It contains folders for areas, categories and IDs. The layout and the names are those of the JDex: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/`. Each folder is optional. The names of the files are free. A program ignores any other folder.
 
-The folder of an ID contains the folders of its children. The name of a child's folder is `+ Title`: `11.12 Passport/+ Visas/`. The W area and the archive contain the folders of work packages. R21 to R25 apply only to the folders of areas, categories and IDs.
+The folder of an ID contains the folders of its children. The name of a child's folder is `+ Title`: `11.12 Passports, residency, & citizenship/+ Visas/`. The W area and the archive contain the folders of work packages. R21 to R25 apply only to the folders of areas, categories and IDs.
 
 **R21. The number of a folder must be in the JDex.**
 
@@ -360,23 +360,23 @@ The folder of an ID contains the folders of its children. The name of a child's 
 
 **R22. A folder must be in the folder of its area or category.**
 
-- Problem: `10-19 Life admin/12 Home/11.12 Passport/`: The folder of 11.12 must be in the folder of 11.
-- Resolution: move the folder. `10-19 Life admin/11 Me/11.12 Passport/`
+- Problem: `10-19 Life admin/12 Home/11.12 Passports, residency, & citizenship/`: The folder of 11.12 must be in the folder of 11.
+- Resolution: move the folder. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/`
 
 **R23. The folder of a number must be unique.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passports/`, and `11.12 Passport/` in the same folder: The folder of 11.12 must be unique. 10-19 Life admin/11 Me/11.12 Passport uses the same number.
+- Problem: `10-19 Life admin/11 Me/11.12 Passport/`, and `11.12 Passports, residency, & citizenship/` in the same folder: The folder of 11.12 must be unique. 10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship uses the same number.
 - Resolution: move the files to one folder and delete the other, or rename one of the two.
 
 **R24. The name of a folder must contain a title.**
 
 - Problem: `10-19 Life admin/11 Me/11.12/`: The folder's name must contain the title of 11.12.
-- Resolution: rename the folder. `10-19 Life admin/11 Me/11.12 Passport/`
+- Resolution: rename the folder. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/`
 
 **R25. The title of a folder must be the title in the JDex.** Case, emoji and symbols are ignored.
 
 - Problem: `10-19 Life admin/11 Me/11.12 Travel documents/`: The folder's title must be the title of 11.12.
-- Resolution: rename the folder, or the ID. `10-19 Life admin/11 Me/11.12 Passport/`
+- Resolution: rename the folder, or the ID. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/`
 
 ## 9. Every Problem
 

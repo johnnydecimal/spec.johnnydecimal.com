@@ -1,41 +1,23 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This repository contains the specification of a Johnny.Decimal system as files and folders. It is the master: the app in `app.johnnydecimal.com` adheres to it, and so can any other program.
 
-## What this repository is
+- `specification.md`: the specification, in numbered rules, R1 to R25.
+- `tests/cases.json`: test cases for each rule. README.md describes the format.
+- `CHANGELOG.md`: one entry for each version.
 
-This is the **specification repository** for the Johnny.Decimal system - a method for organizing files and information using a structured numbering scheme.
+## To change the specification
 
-This repository contains:
-- `specification.md` - The formal, implementation-agnostic specification (uses RFC 2119 keywords)
-- `representations/` - Documentation for specific representations (e.g., plain-text index files)
-- `tests/` - Test cases, one folder per representation
+A change to the names, the layout or the contents of files on disk starts in `specification.md`: first the rule and its test case, then the code.
 
-## Johnny.Decimal structure
+1. Change the rule, its example and its resolution.
+2. Change or add its test case.
+3. Change the version and the date in the header, and add the change to `CHANGELOG.md`. Versions are Semantic Versioning.
+4. Copy `tests/cases.json` to `App/JDData/Tests/JDDataTests/Spec/cases.json` in the app's repository, and change the code until its tests pass.
 
-The hierarchy is: **System → Area → Category → ID**. Work packages belong to the system and reference one ID. Children attach to IDs and work packages.
+## Language
 
-| Type | Format | Example | Notes |
-|------|--------|---------|-------|
-| System | `[A-Z][0-9][0-9]` | `A01` | Optional identifier |
-| Area | `[0-9]0-[0-9]9` | `10-19` | Groups categories by first digit |
-| Category | `[0-9][0-9]` | `11` | Must belong to matching area |
-| ID | `[0-9][0-9].[0-9][0-9]` | `11.01` | Must belong to matching category |
-| Work package | `W[0-9][0-9][0-9][0-9]` | `W0011~11.14` | Always written with `~` parent reference; unique per system |
-| Child | parent, marker, title | `11.14+ Belinda` | `+` extension or `)` sub-note; no grandchildren; a work package takes sub-notes only |
-
-Key constraints:
-- Categories must be contained within their area (category `11` must be in area `10-19`)
-- IDs must be contained within their category (ID `11.01` must be in category `11`)
-- Work packages belong to exactly one ID; `W0000`-`W0010` are reserved
-- Children attach to IDs and work packages only; a work package's child must be a sub-note
-- Parents may be childless; orphans are disallowed
-- All items require titles (1 character minimum, 200 bytes UTF-8 maximum)
-
-## Working with this repository
-
-This is a specification/documentation repository. There is no build system or runtime code. Changes should:
-- Maintain RFC 2119 compliance in specification.md
-- Follow the existing markdown formatting conventions
-
-John writes all English prose in this repository himself. Claude writes only formal artifacts: statecharts, schemas, type definitions, test cases.
+- A rule is one sentence or more with *must*. No other sentence contains *must*.
+- The text of a Problem is the same in the specification, the test case and the app.
+- Use the shortest exact statement. The title and the description of 11.12, and the title of 15.22, are those of the Life Admin System. The other examples are invented.
+- A rule keeps its number. The number of a new rule is the next one.
