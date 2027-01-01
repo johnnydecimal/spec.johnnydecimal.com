@@ -14,6 +14,7 @@ A change to the names, the layout or the contents of files on disk starts in `sp
 2. Change or add its test case.
 3. Change the version and the date in the header, and add the change to `CHANGELOG.md`. Versions are Semantic Versioning.
 4. Copy `tests/cases.json` to `App/JDData/Tests/JDDataTests/Spec/cases.json` in the app's repository, and change the code until its tests pass.
+5. When Johnny publishes the version, add a git tag for it on `main`, such as `v0.3.0`, and push the tag.
 
 ## Language
 
