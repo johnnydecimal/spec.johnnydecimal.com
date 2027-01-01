@@ -766,6 +766,25 @@
       ]
     },
     {
+      "name": "A folder whose number is not in the JDex, where no category can be",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": ""
+      },
+      "files-folder": [
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship",
+        "20 photos",
+        "Photos"
+      ],
+      "problems": [
+        {
+          "rule": "R17",
+          "level": "warn",
+          "path": "20 photos/",
+          "text": "20 must be in the JDex."
+        }
+      ]
+    },
+    {
       "name": "A folder in the folder of another category",
       "jdex": {
         "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship.md": "",
