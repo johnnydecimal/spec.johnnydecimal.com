@@ -138,10 +138,12 @@ R1 to R8 each apply to one kind of folder. An item in the wrong place breaks the
 
 **R6. The folder of an ID or a work package must contain only its own file, its children and its notes.**
 
-- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos.md`: A name that starts with the number of an ID or a work package must be 11.12+ Title.
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos.md`: 11.12) Photos must be named 11.12+ Photos.
 - Resolution: rename the file. `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12+ Photos.md`
-- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos/`: 14.33 must be in the folder of 14.
-- Resolution: move the folder.
+- Problem: `10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos.md`: 14.33 must be in the folder of 14.
+- Resolution: move the file.
+
+In the first Problem, the new name is the number of the ID or the work package, `+`, a space and a title. The title is the name without the number, the parent ID of a work package, and each `+`, `~`, `)`, `…` and space that follows. If no characters remain, the title is `Title`.
 
 **R7. The folder of a child, except Notes, must contain only its own file and its notes.**
 

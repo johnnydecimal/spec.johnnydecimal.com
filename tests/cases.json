@@ -367,7 +367,7 @@
           "rule": "R6",
           "level": "error",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos.md",
-          "text": "A name that starts with the number of an ID or a work package must be 11.12+ Title."
+          "text": "11.12) Photos must be named 11.12+ Photos."
         }
       ]
     },
@@ -382,7 +382,37 @@
           "rule": "R6",
           "level": "error",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12) Photos/",
-          "text": "A name that starts with the number of an ID or a work package must be 11.12+ Title."
+          "text": "11.12) Photos must be named 11.12+ Photos."
+        }
+      ]
+    },
+    {
+      "name": "A file of another ID in an ID",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos.md": ""
+      },
+      "problems": [
+        {
+          "rule": "R6",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/14.33 Photos.md",
+          "text": "14.33 must be in the folder of 14."
+        }
+      ]
+    },
+    {
+      "name": "A file with the number of the ID, and no title",
+      "jdex": {
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12 Passports, residency, & citizenship.md": "",
+        "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12).md": ""
+      },
+      "problems": [
+        {
+          "rule": "R6",
+          "level": "error",
+          "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/11.12).md",
+          "text": "11.12) must be named 11.12+ Title."
         }
       ]
     },
