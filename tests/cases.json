@@ -1,5 +1,5 @@
 {
-  "specification": "0.3.0",
+  "specification": "0.4.0",
   "cases": [
     {
       "name": "The layout in section 2",
@@ -913,6 +913,30 @@
           "level": "info",
           "path": "10-19 Life admin/11 Me/11.12 Passports, residency, & citizenship/",
           "text": "No folder exists for 11.12."
+        }
+      ]
+    },
+    {
+      "name": "A location and a label without a folder in the files folder",
+      "jdex": {
+        "00-09 System/01 Locations/01.11 Home.md": "",
+        "00-09 System/02 Labels/02.11 People.md": ""
+      },
+      "files-folder": [
+        "00-09 System"
+      ],
+      "problems": [
+        {
+          "rule": "N4",
+          "level": "info",
+          "path": "00-09 System/02 Labels/",
+          "text": "No folder exists for 02."
+        },
+        {
+          "rule": "N4",
+          "level": "info",
+          "path": "00-09 System/02 Labels/02.11 People/",
+          "text": "No folder exists for 02.11."
         }
       ]
     }

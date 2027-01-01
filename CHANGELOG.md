@@ -6,6 +6,12 @@ One entry per version, newest first. Versions are [Semantic Versioning 2.0.0](ht
 - Compatible, MINOR: an addition. Everything that conforms to the previous version conforms to this one.
 - Editorial, PATCH: conformance does not change.
 
+## 0.4.0 – 2027-01-01
+
+### Breaking
+
+- N4 excludes category 01 and its IDs: a location requires no folder in the files folder. In 0.3.0, N4 applied to them. If such a folder exists, R17 to R21 still apply to it.
+
 ## 0.3.0 – 2027-01-01
 
 ### Breaking

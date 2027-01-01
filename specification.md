@@ -4,7 +4,7 @@
 
 | Field         | Value                                                   |
 | ------------- | ------------------------------------------------------- |
-| Version       | 0.3.0                                                   |
+| Version       | 0.4.0                                                   |
 | Date          | 2027-01-01                                              |
 | Status        | Draft                                                   |
 | Canonical URL | https://github.com/johnnydecimal/spec.johnnydecimal.com |
@@ -432,6 +432,6 @@ A notice is a Problem that is not a broken rule:
 - **N1**: the operating system denies access to a file or a folder. The text is the operating system's error. Resolution: change the permissions.
 - **N2**: The files folder cannot be found, or cannot be read. Resolution: connect the drive, or choose the folder again.
 - **N3**: @Bob does not exist in 01 or 02. Resolution: create the location or the label, or none.
-- **N4**: No folder exists for 11.12. N4 applies to each area, each category and each ID, except a Header, if no folder in the files folder uses the number. A folder that breaks R18 uses the number. Resolution: create the folder in the files folder, or none.
+- **N4**: No folder exists for 11.12. N4 applies to each area, each category and each ID, except category 01, its IDs and a Header, if no folder in the files folder uses the number. A folder that breaks R18 uses the number. Resolution: create the folder in the files folder, or none.
 
 The path of a Problem is that of the item's own file, or of the item's folder if the folder does not contain that file. The path of a folder ends with `/`. The path for N4 is that of the folder that does not exist. The path of an item in the files folder starts at the files folder.
